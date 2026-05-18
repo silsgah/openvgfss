@@ -1,0 +1,34 @@
+# Symlinks to massive sibling dirs (avoid recursing through 86GB)
+data
+exp
+
+# Caches and bytecode
+__pycache__/
+*.pyc
+*.pyo
+cache/
+
+# Memory / IDE
+.claude/
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.swo
+
+# LaTeX intermediates (keep .tex, .bib, .cls, .bst, .pdf)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Model weights and large binary dumps
+*.pth
+*.bin
+*.safetensors
+*.npz

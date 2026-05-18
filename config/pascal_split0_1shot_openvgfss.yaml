@@ -1,0 +1,78 @@
+# OpenV-GFSS — PASCAL-5^i Split 0, 1-shot, strict GFSS
+#
+# All settings live here. Run with:
+#   python scripts/test_strict_gfss.py --config config/pascal_split0_1shot_openvgfss.yaml
+#
+# YAML sections (DATA, EVALUATION, OPENVGFSS) are flattened into a single
+# CfgNode by `dinov2-m2former-npgfss/src/util.py:load_cfg_from_cfg_file`,
+# so accessed as args.image_size, args.shot, args.cache_split, etc.
+
+# ── Dataset ─ matches the BMVC val loader (same keys) ──────────────────
+DATA:
+  data_name: pascal
+  data_root: data/pascal
+  train_list: src/lists/pascal/train.txt
+  val_list: src/lists/pascal/val.txt
+  split: 0
+  use_split_coco: False
+  workers: 1
+  image_size: 420
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  pin_memory: True
+  classes: 21
+  num_classes_tr: 16
+  num_novel: 5
+  multi_way: True
+  use_transduction: False
+  debug_each_episode: False
+
+# ── Strict-GFSS evaluation knobs ───────────────────────────────────────
+EVALUATION:
+  test_num: -1
+  shot: 1
+  batch_size_val: 1
+  n_runs: 5
+  support_only_one_novel: False
+  use_training_images_for_supports: False
+  generate_new_support_set_for_each_task: False
+  shuffle_test_data: False
+  manual_seed: 321
+  gpus: [0]
+
+# ── OpenV-GFSS predictor ───────────────────────────────────────────────
+OPENVGFSS:
+  # Cache (LLaVA presence JSONs, one per image)
+  cache_split: pascal_val_split0_full
+  cache_root: cache/llava_grounding         # relative to openvgfss/
+
+  # Inline LLaVA — set True on a 24 GB+ GPU (L4 / A10) so all three models
+  # co-load and missing cache entries are computed within this run.
+  inline_llava: True
+
+  # SAM backbone
+  sam_version: sam2                         # sam1 | sam2 | sam3 (sam3 gated)
+  sam2_hf_id: facebook/sam2-hiera-tiny      # only used if sam_version=sam2
+  sam1_ckpt: exp/sam/sam_vit_b.pth          # only used if sam_version=sam1
+
+  # Tier-1 (semantic): auto-mask + CLIP rerank + K-shot support centroid
+  tier1_mode: proposals                     # proposals (V2) | heatmap (V1)
+  tier1_points_per_side: 32
+  tier1_min_region_area: 1000               # filter tiny noise blobs
+  tier1_max_area_ratio: 0.40                # drop "stuff" / sky proposals
+  tier1_support_alpha: 0.5                  # support-centroid weight (0..1)
+  tier1_topk: 1                             # union top-K proposals per class
+  tier1_topk_score_drop: 0.02
+  score_floor: 0.20                         # min CLIP score to accept a class
+
+  # Tier-2 (geometric): boundary-band SAM polish (port of BMVC's refine_probas_with_sam)
+  tier2_enabled: True
+  tier2_min_pixels: 50
+  tier2_box_margin: 8
+  tier2_boundary_delta: 5
+  tier2_overlap_thresh: 0.3
+  tier2_point_mode: interior_centroid
+
+  # Debug knobs (leave at -1 for full eval)
+  max_episodes: -1
+  n_runs_override: -1

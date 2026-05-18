@@ -1,0 +1,221 @@
+{
+  "alpha": 0.0,
+  "shot": 5,
+  "sam3_score_floor": 0.3,
+  "tier2_enabled": true,
+  "n_queries": 860,
+  "n_support_total": 128,
+  "skipped_no_centroid": [],
+  "mean_iou": 0.6064960367155292,
+  "per_class": [
+    {
+      "class_name": "lamp",
+      "class_id": 37,
+      "iou": 0.7254724416745598,
+      "img_count": 274,
+      "inter": 2974881,
+      "union": 4100612
+    },
+    {
+      "class_name": "streetlight",
+      "class_id": 88,
+      "iou": 0.6573791859902695,
+      "img_count": 228,
+      "inter": 739357,
+      "union": 1124704
+    },
+    {
+      "class_name": "box",
+      "class_id": 42,
+      "iou": 0.5515291873286563,
+      "img_count": 140,
+      "inter": 1998300,
+      "union": 3623199
+    },
+    {
+      "class_name": "cushion",
+      "class_id": 40,
+      "iou": 0.646344185954584,
+      "img_count": 132,
+      "inter": 2877810,
+      "union": 4452442
+    },
+    {
+      "class_name": "sconce",
+      "class_id": 135,
+      "iou": 0.41247561163903823,
+      "img_count": 96,
+      "inter": 235088,
+      "union": 569944
+    },
+    {
+      "class_name": "armchair",
+      "class_id": 31,
+      "iou": 0.5776922160146317,
+      "img_count": 85,
+      "inter": 2913158,
+      "union": 5042751
+    },
+    {
+      "class_name": "column",
+      "class_id": 43,
+      "iou": 0.7194044700371125,
+      "img_count": 69,
+      "inter": 2827220,
+      "union": 3929945
+    },
+    {
+      "class_name": "basket",
+      "class_id": 113,
+      "iou": 0.5433905981911081,
+      "img_count": 63,
+      "inter": 574184,
+      "union": 1056669
+    },
+    {
+      "class_name": "awning",
+      "class_id": 87,
+      "iou": 0.8387407645358176,
+      "img_count": 53,
+      "inter": 558754,
+      "union": 666182
+    },
+    {
+      "class_name": "chandelier",
+      "class_id": 86,
+      "iou": 0.7353009934929352,
+      "img_count": 51,
+      "inter": 1100850,
+      "union": 1497142
+    },
+    {
+      "class_name": "flag",
+      "class_id": 150,
+      "iou": 0.8471734865122814,
+      "img_count": 49,
+      "inter": 238775,
+      "union": 281849
+    },
+    {
+      "class_name": "stairway",
+      "class_id": 60,
+      "iou": 0.8071381749960443,
+      "img_count": 44,
+      "inter": 1249801,
+      "union": 1548435
+    },
+    {
+      "class_name": "fan",
+      "class_id": 140,
+      "iou": 0.8383067294686127,
+      "img_count": 35,
+      "inter": 295623,
+      "union": 352643
+    },
+    {
+      "class_name": "fireplace",
+      "class_id": 50,
+      "iou": 0.7434175151390044,
+      "img_count": 31,
+      "inter": 1202854,
+      "union": 1618006
+    },
+    {
+      "class_name": "plaything",
+      "class_id": 109,
+      "iou": 0.6428241919063374,
+      "img_count": 30,
+      "inter": 242463,
+      "union": 377184
+    },
+    {
+      "class_name": "countertop",
+      "class_id": 71,
+      "iou": 0.6279788721266707,
+      "img_count": 22,
+      "inter": 520624,
+      "union": 829047
+    },
+    {
+      "class_name": "canopy",
+      "class_id": 107,
+      "iou": 0.6176885707686932,
+      "img_count": 4,
+      "inter": 312913,
+      "union": 506587
+    },
+    {
+      "class_name": "sculpture",
+      "class_id": 133,
+      "iou": 0.5358750849233674,
+      "img_count": 16,
+      "inter": 46537,
+      "union": 86843
+    },
+    {
+      "class_name": "tower",
+      "class_id": 85,
+      "iou": 0.9297180155144599,
+      "img_count": 9,
+      "inter": 288723,
+      "union": 310549
+    },
+    {
+      "class_name": "shower",
+      "class_id": 146,
+      "iou": 0.7160739121796146,
+      "img_count": 8,
+      "inter": 14416,
+      "union": 20132
+    },
+    {
+      "class_name": "kitchen island",
+      "class_id": 74,
+      "iou": 0.8741493398563678,
+      "img_count": 4,
+      "inter": 278740,
+      "union": 318870
+    },
+    {
+      "class_name": "hovel",
+      "class_id": 80,
+      "iou": 0.0,
+      "img_count": 3,
+      "inter": 0,
+      "union": 420470
+    },
+    {
+      "class_name": "escalator",
+      "class_id": 97,
+      "iou": 0.5743273696380632,
+      "img_count": 2,
+      "inter": 175851,
+      "union": 306186
+    },
+    {
+      "class_name": "lake",
+      "class_id": 129,
+      "iou": 0.0,
+      "img_count": 0,
+      "inter": 0,
+      "union": 373
+    },
+    {
+      "class_name": "ship",
+      "class_id": 104,
+      "iou": null,
+      "img_count": 0,
+      "inter": 0,
+      "union": 0
+    },
+    {
+      "class_name": "conveyer belt",
+      "class_id": 106,
+      "iou": 0.0,
+      "img_count": 0,
+      "inter": 0,
+      "union": 29216
+    }
+  ],
+  "elapsed_seconds": 7239.834739923477
+}

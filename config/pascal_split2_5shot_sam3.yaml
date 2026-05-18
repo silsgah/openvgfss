@@ -1,0 +1,66 @@
+# OpenV-GFSS — PASCAL-5^i Split 2, 1-shot, strict GFSS, SAM3 backbone
+# Cloned from pascal_split0_1shot_sam3.yaml; only DATA.split + cache_split changed.
+
+DATA:
+  data_name: pascal
+  data_root: data/pascal
+  train_list: src/lists/pascal/train.txt
+  val_list: src/lists/pascal/val.txt
+  split: 2
+  use_split_coco: False
+  workers: 1
+  image_size: 402
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  pin_memory: True
+  classes: 21
+  num_classes_tr: 16
+  num_novel: 5
+  multi_way: True
+  use_transduction: False
+  debug_each_episode: False
+
+EVALUATION:
+  test_num: -1
+  shot: 5
+  batch_size_val: 1
+  n_runs: 5
+  support_only_one_novel: False
+  use_training_images_for_supports: False
+  generate_new_support_set_for_each_task: False
+  shuffle_test_data: False
+  manual_seed: 321
+  gpus: [0]
+
+OPENVGFSS:
+  cache_split: pascal_val_split2_5shot_full
+  cache_root: cache/llava_grounding
+  inline_llava: False
+
+  sam_version: sam3
+  sam2_hf_id: facebook/sam2-hiera-tiny
+  sam1_ckpt: exp/sam/sam_vit_b.pth
+
+  tier1_mode: sam3_pcs
+  sam3_score_floor: 0.20
+  sam3_use_llava_gate: False
+  sam3_support_alpha: 0.5
+
+  tier1_points_per_side: 32
+  tier1_min_region_area: 1000
+  tier1_max_area_ratio: 0.40
+  tier1_support_alpha: 0.5
+  tier1_topk: 1
+  tier1_topk_score_drop: 0.02
+  score_floor: 0.20
+
+  tier2_enabled: True
+  tier2_min_pixels: 50
+  tier2_box_margin: 8
+  tier2_boundary_delta: 5
+  tier2_overlap_thresh: 0.3
+  tier2_point_mode: interior_centroid
+
+  max_episodes: -1
+  n_runs_override: -1
+  gfss_method: sam3_pcs

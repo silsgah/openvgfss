@@ -1,0 +1,82 @@
+# OpenV-GFSS — COCO-20^i Split 1, 1-shot, strict GFSS, SAM3 backbone
+#
+# Run with:
+#   python scripts/test_strict_gfss.py --config config/coco_split1_1shot_sam3.yaml
+#
+# Clone of coco_split0_1shot_sam3.yaml with split=1 and cache_split=coco_val_split1.
+# Novel classes for split 1 under use_split_coco=True (FWB scheme):
+#   [2, 6, 10, 14, 18, 22, 26, 30, 34, 38, 42, 46, 50, 54, 58, 62, 66, 70, 74, 78]
+# Names: bicycle, bus, traffic light, bench, dog, bear, umbrella, frisbee,
+#        kite, baseball glove, wine glass, bowl, orange, pizza, sofa, toilet,
+#        remote, oven, book, teddy bear
+
+# ── Dataset ─────────────────────────────────────────────────────────────
+DATA:
+  data_name: coco
+  data_root: data/coco
+  train_list: src/lists/coco/train.txt
+  val_list: src/lists/coco/val.txt
+  split: 1
+  use_split_coco: True
+  workers: 1
+  image_size: 402
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  pin_memory: True
+  classes: 81
+  num_classes_tr: 60                        # 60 base classes (+1 bg handled by loader)
+  num_novel: 20                             # COCO-20^i: 20 novel classes per split
+  multi_way: True
+  use_transduction: False
+  debug_each_episode: False
+
+EVALUATION:
+  test_num: -1
+  shot: 1
+  batch_size_val: 1
+  n_runs: 5
+  support_only_one_novel: False
+  use_training_images_for_supports: False
+  generate_new_support_set_for_each_task: False
+  shuffle_test_data: False
+  manual_seed: 321
+  gpus: [0]
+
+OPENVGFSS:
+  cache_split: coco_val_split1              # falls back to {} if not present
+  cache_root: cache/llava_grounding
+  inline_llava: False                       # SAM3 self-grounds via PCS
+
+  # SAM backbone — SAM3
+  sam_version: sam3
+  sam2_hf_id: facebook/sam2-hiera-tiny      # unused under sam3, kept for fallback
+  sam1_ckpt: exp/sam/sam_vit_b.pth          # unused under sam3
+
+  # Tier-1 — SAM3 PCS
+  tier1_mode: sam3_pcs
+  sam3_score_floor: 0.20                    # SAM3 sigmoid-presence floor
+  sam3_use_llava_gate: False                # don't restrict candidates by LLaVA
+  sam3_support_alpha: 0.5                   # K-shot CLIP centroid weight
+
+  # Tier-1 (legacy proposals/heatmap params — unused under sam3_pcs but kept for
+  # YAML compat with the loader)
+  tier1_points_per_side: 32
+  tier1_min_region_area: 1000
+  tier1_max_area_ratio: 0.40
+  tier1_support_alpha: 0.5
+  tier1_topk: 1
+  tier1_topk_score_drop: 0.02
+  score_floor: 0.20
+
+  # Tier-2 — boundary refinement still works via SAM3 box prompts
+  tier2_enabled: True
+  tier2_min_pixels: 50
+  tier2_box_margin: 8
+  tier2_boundary_delta: 5
+  tier2_overlap_thresh: 0.3
+  tier2_point_mode: interior_centroid
+
+  # Probe-friendly knobs (override on the command line for the full run)
+  max_episodes: -1
+  n_runs_override: -1
+  gfss_method: dualstream

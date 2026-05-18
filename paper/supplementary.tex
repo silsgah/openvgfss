@@ -1,0 +1,113 @@
+\documentclass[runningheads]{llncs}
+
+%--- Packages ----------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage[capitalize]{cleveref}
+\usepackage{xspace}
+
+%--- Macros ------------------------------------------------------------
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+\newcommand{\method}{\textsc{OpenV-GFSS}\xspace}
+\newcommand{\sampcs}{\textsc{SAM3-PCS}\xspace}
+
+% Numbering: supplementary sections start at A.
+\renewcommand{\thesection}{\Alph{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\begin{document}
+
+\title{Supplementary Material: Training-Free Generalized Few-Shot
+       Segmentation through Open-Vocabulary Semantic Arbitration}
+\titlerunning{Supplementary: GFSS as Open-Vocabulary Semantic Arbitration}
+
+\author{Anonymous Authors}
+\authorrunning{Anonymous}
+\institute{Anonymous Institution \\
+  \email{anonymous@example.com}}
+
+\maketitle
+
+\section{Per-Class IoU on ADE-OW Across $\alpha$}
+\label{sec:appendix_ade_ow_per_class}
+
+\Cref{tab:alpha_ade_ow_per_class} reports per-class IoU at each
+$\alpha$, companion to the headline mean in Table~3 of the main
+paper (\textit{tab:alpha\_ade\_ow}). The breakdown exposes a
+four-regime structure that the mean collapses. Most classes are
+$\alpha$-flat: SAM3-PCS either localises them well at any $\alpha$
+or fails completely in a way the centroid cannot rescue. A
+second group gains modestly as the centroid arbitrates among
+multiple plausible Tier-1 candidates; \emph{sconce}
+($41.2\!\to\!51.0$ from $\alpha\!=\!0.0$ to $\alpha\!=\!0.7$) and
+\emph{streetlight} ($65.7\!\to\!67.6$) are the clearest cases.
+A third group benefits when the centroid displaces a weak text
+prior: \emph{armchair} ($+6.9$~pp from $\alpha\!=\!0.0$ to
+$\alpha\!=\!1.0$, $n\!=\!85$) and \emph{cushion} ($+4.9$~pp,
+$n\!=\!132$) are the cleanest cases. A fourth group loses
+substantially at $\alpha\!=\!1.0$ when the centroid replaces a
+strong text-only segmentation: \emph{chandelier} drops by
+$28.9$~pp from $\alpha\!=\!0.0$ to $\alpha\!=\!1.0$
+($73.5\!\to\!44.6$), and \emph{lamp}, \emph{plaything},
+\emph{fan}, and \emph{sculpture} each lose $10$~pp or more.
+The convex-combination design is empirically motivated by this
+fourth group: a pure-centroid replacement would surrender the
+text prior on every class where SAM3-PCS already segments
+cleanly. Three classes
+(\emph{lake}, \emph{ship}, \emph{conveyer belt}) have
+$n\!=\!0$ query images; their val instances were entirely
+consumed by the $K\!=\!5$ support sampler. We retain their rows
+for vocabulary completeness.
+
+\begin{table*}[t]
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    Class & $\alpha\!=\!0.0$ & $\alpha\!=\!0.3$ & $\alpha\!=\!0.5$ & $\alpha\!=\!0.7$ & $\alpha\!=\!1.0$ & $n$\\
+    \midrule
+    tower            & 93.0 & 93.0 & 93.0 & 93.0 & 92.8 & 9\\
+    kitchen island   & 87.4 & 87.4 & 87.2 & 87.2 & 81.7 & 4\\
+    flag             & 84.7 & 84.8 & 84.8 & 84.7 & 84.7 & 49\\
+    awning           & 83.9 & 83.9 & 83.8 & 83.8 & 79.8 & 53\\
+    fan              & 83.8 & 82.2 & 82.6 & 72.6 & 73.3 & 35\\
+    stairway         & 80.7 & 80.7 & 80.7 & 80.7 & 80.7 & 44\\
+    fireplace        & 74.3 & 74.3 & 74.3 & 74.3 & 74.3 & 31\\
+    chandelier       & 73.5 & 71.6 & 70.3 & 68.7 & 44.6 & 51\\
+    lamp             & 72.5 & 72.5 & 72.8 & 71.1 & 61.5 & 274\\
+    column           & 71.9 & 71.9 & 71.9 & 71.9 & 71.6 & 69\\
+    shower           & 71.6 & 71.6 & 71.6 & 95.5 & 95.5 & 8\\
+    streetlight      & 65.7 & 66.2 & 67.2 & 67.6 & 67.9 & 228\\
+    cushion          & 64.6 & 64.0 & 64.1 & 65.3 & 69.6 & 132\\
+    plaything        & 64.3 & 64.3 & 64.2 & 64.3 & 52.7 & 30\\
+    countertop       & 62.8 & 62.8 & 62.7 & 62.7 & 61.4 & 22\\
+    canopy           & 61.8 & 61.8 & 61.8 & 61.8 & 60.7 & 4\\
+    armchair         & 57.8 & 56.8 & 57.1 & 58.7 & 64.7 & 85\\
+    escalator        & 57.4 & 57.4 & 57.4 & 57.4 & 57.4 & 2\\
+    box              & 55.2 & 55.0 & 55.8 & 55.6 & 52.9 & 140\\
+    basket           & 54.3 & 54.3 & 59.3 & 59.1 & 55.1 & 63\\
+    sculpture        & 53.6 & 53.6 & 53.5 & 53.3 & 43.3 & 16\\
+    sconce           & 41.2 & 45.8 & 47.3 & 51.0 & 41.7 & 96\\
+    hovel            &  0.0 &  0.0 &  0.0 &  0.0 &  0.0 & 3\\
+    lake             & n/a  & n/a  & n/a  & n/a  & n/a     & 0\\
+    ship             & n/a  & n/a  & n/a  & n/a  & n/a     & 0\\
+    conveyer belt    & n/a  & n/a  & n/a  & n/a  & n/a     & 0\\
+    \bottomrule
+  \end{tabular}
+  \caption{Per-class IoU (\%) on ADE-OW across all 26 OW classes,
+  $K\!=\!5$ shot, $N\!=\!860$ queries, single run. Sorted by
+  $\alpha\!=\!0.0$ (text-only) descending. $n$ is the per-class
+  query image count after support removal. Classes with
+  $n\!=\!0$ have all their val instances consumed by the $K\!=\!5$
+  sampler. Companion to Table~3 of the main paper.}
+  \label{tab:alpha_ade_ow_per_class}
+\end{table*}
+
+\end{document}
