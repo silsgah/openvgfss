@@ -43,3 +43,6 @@ logs/
 paper/
 phase0/
 arxiv_dist/
+
+# Regenerable CLIP cache (rebuilt by build_ade_ow_clip_cache.py)
+*clip_label_cache.json

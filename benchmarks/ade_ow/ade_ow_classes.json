@@ -1,0 +1,363 @@
+{
+  "name": "ADE-OW",
+  "version": "1.0",
+  "source_dataset": "ADE-20K (150-class scene parsing split)",
+  "source_dataset_url": "https://github.com/CSAILVision/sceneparsing",
+  "filter_rule": "Drop any ADE150 class whose names share any normalised lemma with the union of {COCO-stuff (181 labels), Pascal VOC (20 fg classes), ImageNet-1k (1000 classes)}. A label's lemma set is the union of WordNet noun-synset lemmas reachable from any of its ';'-separated synonyms (no hypernym/hyponym expansion). For COCO-stuff only, compound '{class}-other' / '{class}-stuff' / '{class}-merged' labels are additionally decomposed into their whitespace tokens (so 'sky-other' contributes the lemma 'sky'); IN-1k and VOC labels are kept as wholes (so IN-1k 'table_lamp' does NOT leak the bare class 'lamp'). All surviving classes are kept (sorted by ADE-val instance count, ties broken by ADE class index).",
+  "wordnet_pos": "noun",
+  "wordnet_hops": 0,
+  "compound_tokenization": {
+    "coco_stuff": true,
+    "voc": false,
+    "imagenet1k": false,
+    "ade150": false
+  },
+  "leakage_vocab_size": 3515,
+  "n_survivors": 26,
+  "n_rejected": 124,
+  "n_classes": 26,
+  "classes": [
+    {
+      "class_id": 37,
+      "ade_idx": 37,
+      "name": "lamp",
+      "name_raw": "lamp",
+      "synonyms": [
+        "lamp"
+      ],
+      "ade_val_count": 302,
+      "ade_train_count": 3089,
+      "is_stuff": false
+    },
+    {
+      "class_id": 88,
+      "ade_idx": 88,
+      "name": "streetlight;street lamp",
+      "name_raw": "streetlight;street;lamp",
+      "synonyms": [
+        "streetlight",
+        "street lamp",
+        "streetlight street lamp"
+      ],
+      "ade_val_count": 239,
+      "ade_train_count": 1989,
+      "is_stuff": false
+    },
+    {
+      "class_id": 42,
+      "ade_idx": 42,
+      "name": "box",
+      "name_raw": "box",
+      "synonyms": [
+        "box"
+      ],
+      "ade_val_count": 162,
+      "ade_train_count": 1440,
+      "is_stuff": false
+    },
+    {
+      "class_id": 40,
+      "ade_idx": 40,
+      "name": "cushion",
+      "name_raw": "cushion",
+      "synonyms": [
+        "cushion"
+      ],
+      "ade_val_count": 153,
+      "ade_train_count": 1453,
+      "is_stuff": false
+    },
+    {
+      "class_id": 135,
+      "ade_idx": 135,
+      "name": "sconce",
+      "name_raw": "sconce",
+      "synonyms": [
+        "sconce"
+      ],
+      "ade_val_count": 108,
+      "ade_train_count": 1020,
+      "is_stuff": false
+    },
+    {
+      "class_id": 31,
+      "ade_idx": 31,
+      "name": "armchair",
+      "name_raw": "armchair",
+      "synonyms": [
+        "armchair"
+      ],
+      "ade_val_count": 98,
+      "ade_train_count": 1172,
+      "is_stuff": false
+    },
+    {
+      "class_id": 43,
+      "ade_idx": 43,
+      "name": "column;pillar",
+      "name_raw": "column;pillar",
+      "synonyms": [
+        "column",
+        "pillar",
+        "column pillar"
+      ],
+      "ade_val_count": 77,
+      "ade_train_count": 800,
+      "is_stuff": false
+    },
+    {
+      "class_id": 113,
+      "ade_idx": 113,
+      "name": "basket;handbasket",
+      "name_raw": "basket;handbasket",
+      "synonyms": [
+        "basket",
+        "handbasket",
+        "basket handbasket"
+      ],
+      "ade_val_count": 75,
+      "ade_train_count": 622,
+      "is_stuff": false
+    },
+    {
+      "class_id": 87,
+      "ade_idx": 87,
+      "name": "awning;sunshade;sunblind",
+      "name_raw": "awning;sunshade;sunblind",
+      "synonyms": [
+        "awning",
+        "sunshade",
+        "sunblind",
+        "awning sunshade sunblind"
+      ],
+      "ade_val_count": 61,
+      "ade_train_count": 533,
+      "is_stuff": false
+    },
+    {
+      "class_id": 86,
+      "ade_idx": 86,
+      "name": "chandelier;pendant;pendent",
+      "name_raw": "chandelier;pendant;pendent",
+      "synonyms": [
+        "chandelier",
+        "pendant",
+        "pendent",
+        "chandelier pendant pendent"
+      ],
+      "ade_val_count": 56,
+      "ade_train_count": 583,
+      "is_stuff": false
+    },
+    {
+      "class_id": 150,
+      "ade_idx": 150,
+      "name": "flag",
+      "name_raw": "flag",
+      "synonyms": [
+        "flag"
+      ],
+      "ade_val_count": 56,
+      "ade_train_count": 421,
+      "is_stuff": false
+    },
+    {
+      "class_id": 60,
+      "ade_idx": 60,
+      "name": "stairway;staircase",
+      "name_raw": "stairway;staircase",
+      "synonyms": [
+        "stairway",
+        "staircase",
+        "stairway staircase"
+      ],
+      "ade_val_count": 52,
+      "ade_train_count": 564,
+      "is_stuff": true
+    },
+    {
+      "class_id": 140,
+      "ade_idx": 140,
+      "name": "fan",
+      "name_raw": "fan",
+      "synonyms": [
+        "fan"
+      ],
+      "ade_val_count": 44,
+      "ade_train_count": 397,
+      "is_stuff": false
+    },
+    {
+      "class_id": 50,
+      "ade_idx": 50,
+      "name": "fireplace;hearth;open fireplace",
+      "name_raw": "fireplace;hearth;open;fireplace",
+      "synonyms": [
+        "fireplace",
+        "hearth",
+        "open fireplace",
+        "fireplace hearth open fireplace"
+      ],
+      "ade_val_count": 38,
+      "ade_train_count": 468,
+      "is_stuff": false
+    },
+    {
+      "class_id": 109,
+      "ade_idx": 109,
+      "name": "plaything;toy",
+      "name_raw": "plaything;toy",
+      "synonyms": [
+        "plaything",
+        "toy",
+        "plaything toy"
+      ],
+      "ade_val_count": 38,
+      "ade_train_count": 340,
+      "is_stuff": false
+    },
+    {
+      "class_id": 71,
+      "ade_idx": 71,
+      "name": "countertop",
+      "name_raw": "countertop",
+      "synonyms": [
+        "countertop"
+      ],
+      "ade_val_count": 31,
+      "ade_train_count": 331,
+      "is_stuff": false
+    },
+    {
+      "class_id": 107,
+      "ade_idx": 107,
+      "name": "canopy",
+      "name_raw": "canopy",
+      "synonyms": [
+        "canopy"
+      ],
+      "ade_val_count": 31,
+      "ade_train_count": 292,
+      "is_stuff": false
+    },
+    {
+      "class_id": 133,
+      "ade_idx": 133,
+      "name": "sculpture",
+      "name_raw": "sculpture",
+      "synonyms": [
+        "sculpture"
+      ],
+      "ade_val_count": 21,
+      "ade_train_count": 285,
+      "is_stuff": false
+    },
+    {
+      "class_id": 85,
+      "ade_idx": 85,
+      "name": "tower",
+      "name_raw": "tower",
+      "synonyms": [
+        "tower"
+      ],
+      "ade_val_count": 18,
+      "ade_train_count": 147,
+      "is_stuff": true
+    },
+    {
+      "class_id": 146,
+      "ade_idx": 146,
+      "name": "shower",
+      "name_raw": "shower",
+      "synonyms": [
+        "shower"
+      ],
+      "ade_val_count": 14,
+      "ade_train_count": 130,
+      "is_stuff": false
+    },
+    {
+      "class_id": 74,
+      "ade_idx": 74,
+      "name": "kitchen island",
+      "name_raw": "kitchen;island",
+      "synonyms": [
+        "kitchen island"
+      ],
+      "ade_val_count": 9,
+      "ade_train_count": 144,
+      "is_stuff": false
+    },
+    {
+      "class_id": 80,
+      "ade_idx": 80,
+      "name": "hovel;hut;hutch;shack;shanty",
+      "name_raw": "hovel;hut;hutch;shack;shanty",
+      "synonyms": [
+        "hovel",
+        "hut",
+        "hutch",
+        "shack",
+        "shanty",
+        "hovel hut hutch shack shanty"
+      ],
+      "ade_val_count": 8,
+      "ade_train_count": 65,
+      "is_stuff": true
+    },
+    {
+      "class_id": 97,
+      "ade_idx": 97,
+      "name": "escalator;moving staircase;moving stairway",
+      "name_raw": "escalator;moving;staircase;moving;stairway",
+      "synonyms": [
+        "escalator",
+        "moving staircase",
+        "moving stairway",
+        "escalator moving staircase moving stairway"
+      ],
+      "ade_val_count": 6,
+      "ade_train_count": 42,
+      "is_stuff": true
+    },
+    {
+      "class_id": 129,
+      "ade_idx": 129,
+      "name": "lake",
+      "name_raw": "lake",
+      "synonyms": [
+        "lake"
+      ],
+      "ade_val_count": 5,
+      "ade_train_count": 52,
+      "is_stuff": true
+    },
+    {
+      "class_id": 104,
+      "ade_idx": 104,
+      "name": "ship",
+      "name_raw": "ship",
+      "synonyms": [
+        "ship"
+      ],
+      "ade_val_count": 4,
+      "ade_train_count": 52,
+      "is_stuff": false
+    },
+    {
+      "class_id": 106,
+      "ade_idx": 106,
+      "name": "conveyer belt;conveyor belt;transporter",
+      "name_raw": "conveyer;belt;conveyor;belt;conveyer;conveyor;transporter",
+      "synonyms": [
+        "conveyer belt",
+        "conveyor belt",
+        "transporter",
+        "conveyer belt conveyor belt transporter"
+      ],
+      "ade_val_count": 4,
+      "ade_train_count": 57,
+      "is_stuff": true
+    }
+  ]
+}

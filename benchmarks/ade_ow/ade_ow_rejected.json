@@ -1,0 +1,1227 @@
+[
+  {
+    "ade_idx": 1,
+    "name": "wall",
+    "overlap_sample": [
+      "bulwark",
+      "paries",
+      "rampart",
+      "wall"
+    ]
+  },
+  {
+    "ade_idx": 2,
+    "name": "building;edifice",
+    "overlap_sample": [
+      "building",
+      "construction",
+      "edifice"
+    ]
+  },
+  {
+    "ade_idx": 3,
+    "name": "sky",
+    "overlap_sample": [
+      "sky"
+    ]
+  },
+  {
+    "ade_idx": 4,
+    "name": "floor;flooring",
+    "overlap_sample": [
+      "base",
+      "floor",
+      "flooring",
+      "level",
+      "storey"
+    ]
+  },
+  {
+    "ade_idx": 5,
+    "name": "tree",
+    "overlap_sample": [
+      "sir herbert beerbohm tree",
+      "tree",
+      "tree diagram"
+    ]
+  },
+  {
+    "ade_idx": 6,
+    "name": "ceiling",
+    "overlap_sample": [
+      "cap",
+      "ceiling",
+      "roof"
+    ]
+  },
+  {
+    "ade_idx": 7,
+    "name": "road;route",
+    "overlap_sample": [
+      "road",
+      "route"
+    ]
+  },
+  {
+    "ade_idx": 8,
+    "name": "bed",
+    "overlap_sample": [
+      "bed",
+      "bottom",
+      "layer",
+      "seam"
+    ]
+  },
+  {
+    "ade_idx": 9,
+    "name": "windowpane;window",
+    "overlap_sample": [
+      "window",
+      "windowpane"
+    ]
+  },
+  {
+    "ade_idx": 10,
+    "name": "grass",
+    "overlap_sample": [
+      "dope",
+      "eatage",
+      "forage",
+      "gage",
+      "grass"
+    ]
+  },
+  {
+    "ade_idx": 11,
+    "name": "cabinet",
+    "overlap_sample": [
+      "cabinet",
+      "console",
+      "locker",
+      "storage locker"
+    ]
+  },
+  {
+    "ade_idx": 12,
+    "name": "sidewalk;pavement",
+    "overlap_sample": [
+      "pavement",
+      "paving",
+      "paving material",
+      "sidewalk"
+    ]
+  },
+  {
+    "ade_idx": 13,
+    "name": "person;individual;someone;somebody;mortal;soul",
+    "overlap_sample": [
+      "individual",
+      "mortal",
+      "person",
+      "somebody",
+      "someone"
+    ]
+  },
+  {
+    "ade_idx": 14,
+    "name": "earth;ground",
+    "overlap_sample": [
+      "background",
+      "basis",
+      "dry land",
+      "earth",
+      "flat coat"
+    ]
+  },
+  {
+    "ade_idx": 15,
+    "name": "door;double;door",
+    "overlap_sample": [
+      "door",
+      "doorway",
+      "room access",
+      "threshold"
+    ]
+  },
+  {
+    "ade_idx": 16,
+    "name": "table",
+    "overlap_sample": [
+      "board",
+      "mesa",
+      "table",
+      "tabular array"
+    ]
+  },
+  {
+    "ade_idx": 17,
+    "name": "mountain;mount",
+    "overlap_sample": [
+      "batch",
+      "deal",
+      "flock",
+      "good deal",
+      "great deal"
+    ]
+  },
+  {
+    "ade_idx": 18,
+    "name": "plant;flora;plant life",
+    "overlap_sample": [
+      "flora",
+      "industrial plant",
+      "plant",
+      "plant life",
+      "works"
+    ]
+  },
+  {
+    "ade_idx": 19,
+    "name": "curtain;drape;drapery;mantle;pall",
+    "overlap_sample": [
+      "blanket",
+      "curtain",
+      "drape",
+      "drapery",
+      "mantle"
+    ]
+  },
+  {
+    "ade_idx": 20,
+    "name": "chair",
+    "overlap_sample": [
+      "chair",
+      "chairman",
+      "chairperson",
+      "chairwoman",
+      "death chair"
+    ]
+  },
+  {
+    "ade_idx": 21,
+    "name": "car;auto;automobile;machine;motorcar",
+    "overlap_sample": [
+      "auto",
+      "automobile",
+      "cable car",
+      "car",
+      "elevator car"
+    ]
+  },
+  {
+    "ade_idx": 22,
+    "name": "water",
+    "overlap_sample": [
+      "body of water",
+      "h2o",
+      "pee",
+      "piddle",
+      "piss"
+    ]
+  },
+  {
+    "ade_idx": 23,
+    "name": "painting;picture",
+    "overlap_sample": [
+      "film",
+      "video"
+    ]
+  },
+  {
+    "ade_idx": 24,
+    "name": "sofa;couch;lounge",
+    "overlap_sample": [
+      "couch",
+      "lounge",
+      "sofa"
+    ]
+  },
+  {
+    "ade_idx": 25,
+    "name": "shelf",
+    "overlap_sample": [
+      "ledge",
+      "shelf"
+    ]
+  },
+  {
+    "ade_idx": 26,
+    "name": "house",
+    "overlap_sample": [
+      "business firm",
+      "family",
+      "firm",
+      "home",
+      "house"
+    ]
+  },
+  {
+    "ade_idx": 27,
+    "name": "sea",
+    "overlap_sample": [
+      "ocean",
+      "sea"
+    ]
+  },
+  {
+    "ade_idx": 28,
+    "name": "mirror",
+    "overlap_sample": [
+      "mirror"
+    ]
+  },
+  {
+    "ade_idx": 29,
+    "name": "rug;carpet;carpeting",
+    "overlap_sample": [
+      "carpet",
+      "carpeting",
+      "rug"
+    ]
+  },
+  {
+    "ade_idx": 30,
+    "name": "field",
+    "overlap_sample": [
+      "arena",
+      "subject",
+      "theater",
+      "theatre"
+    ]
+  },
+  {
+    "ade_idx": 32,
+    "name": "seat",
+    "overlap_sample": [
+      "ass",
+      "bottom",
+      "bum",
+      "can"
+    ]
+  },
+  {
+    "ade_idx": 33,
+    "name": "fence;fencing",
+    "overlap_sample": [
+      "fence",
+      "fencing"
+    ]
+  },
+  {
+    "ade_idx": 34,
+    "name": "desk",
+    "overlap_sample": [
+      "desk"
+    ]
+  },
+  {
+    "ade_idx": 35,
+    "name": "rock;stone",
+    "overlap_sample": [
+      "careen",
+      "edward durell stone",
+      "endocarp",
+      "gem",
+      "gemstone"
+    ]
+  },
+  {
+    "ade_idx": 36,
+    "name": "wardrobe;closet;press",
+    "overlap_sample": [
+      "closet",
+      "cupboard",
+      "press",
+      "wardrobe"
+    ]
+  },
+  {
+    "ade_idx": 38,
+    "name": "bathtub;bathing;tub;bath;tub",
+    "overlap_sample": [
+      "bath",
+      "bathing tub",
+      "bathroom",
+      "bathtub",
+      "tub"
+    ]
+  },
+  {
+    "ade_idx": 39,
+    "name": "railing;rail",
+    "overlap_sample": [
+      "rail",
+      "railing"
+    ]
+  },
+  {
+    "ade_idx": 41,
+    "name": "base;pedestal;stand",
+    "overlap_sample": [
+      "bag",
+      "base",
+      "basis",
+      "floor",
+      "footstall"
+    ]
+  },
+  {
+    "ade_idx": 44,
+    "name": "signboard;sign",
+    "overlap_sample": [
+      "augury",
+      "foretoken",
+      "house",
+      "mansion",
+      "mark"
+    ]
+  },
+  {
+    "ade_idx": 45,
+    "name": "chest;of;drawers;chest;bureau;dresser",
+    "overlap_sample": [
+      "breast",
+      "bureau",
+      "chest",
+      "chest of drawers",
+      "dresser"
+    ]
+  },
+  {
+    "ade_idx": 46,
+    "name": "counter",
+    "overlap_sample": [
+      "buffet",
+      "comeback",
+      "counter",
+      "counterpunch",
+      "heel counter"
+    ]
+  },
+  {
+    "ade_idx": 47,
+    "name": "sand",
+    "overlap_sample": [
+      "amandine aurore lucie dupin",
+      "backbone",
+      "baroness dudevant",
+      "george sand",
+      "grit"
+    ]
+  },
+  {
+    "ade_idx": 48,
+    "name": "sink",
+    "overlap_sample": [
+      "cesspit",
+      "cesspool",
+      "sink",
+      "sinkhole",
+      "sump"
+    ]
+  },
+  {
+    "ade_idx": 49,
+    "name": "skyscraper",
+    "overlap_sample": [
+      "skyscraper"
+    ]
+  },
+  {
+    "ade_idx": 51,
+    "name": "refrigerator;icebox",
+    "overlap_sample": [
+      "icebox",
+      "refrigerator"
+    ]
+  },
+  {
+    "ade_idx": 52,
+    "name": "grandstand;covered;stand",
+    "overlap_sample": [
+      "base",
+      "pedestal",
+      "stand",
+      "tie up"
+    ]
+  },
+  {
+    "ade_idx": 53,
+    "name": "path",
+    "overlap_sample": [
+      "route"
+    ]
+  },
+  {
+    "ade_idx": 54,
+    "name": "stairs;steps",
+    "overlap_sample": [
+      "measure",
+      "stair",
+      "stairs",
+      "step",
+      "steps"
+    ]
+  },
+  {
+    "ade_idx": 55,
+    "name": "runway",
+    "overlap_sample": [
+      "rail"
+    ]
+  },
+  {
+    "ade_idx": 56,
+    "name": "case;display;case;showcase;vitrine",
+    "overlap_sample": [
+      "case",
+      "causa",
+      "cause",
+      "face",
+      "fount"
+    ]
+  },
+  {
+    "ade_idx": 57,
+    "name": "pool;table;billiard;table;snooker;table",
+    "overlap_sample": [
+      "board",
+      "kitty",
+      "mesa",
+      "table",
+      "tabular array"
+    ]
+  },
+  {
+    "ade_idx": 58,
+    "name": "pillow",
+    "overlap_sample": [
+      "pillow"
+    ]
+  },
+  {
+    "ade_idx": 59,
+    "name": "screen;door;screen",
+    "overlap_sample": [
+      "blind",
+      "concealment",
+      "cover",
+      "covert",
+      "crt screen"
+    ]
+  },
+  {
+    "ade_idx": 61,
+    "name": "river",
+    "overlap_sample": [
+      "river"
+    ]
+  },
+  {
+    "ade_idx": 62,
+    "name": "bridge;span",
+    "overlap_sample": [
+      "bridge",
+      "bridge circuit",
+      "bridge deck",
+      "bridgework",
+      "nosepiece"
+    ]
+  },
+  {
+    "ade_idx": 63,
+    "name": "bookcase",
+    "overlap_sample": [
+      "bookcase"
+    ]
+  },
+  {
+    "ade_idx": 64,
+    "name": "blind;screen",
+    "overlap_sample": [
+      "blind",
+      "concealment",
+      "cover",
+      "covert",
+      "crt screen"
+    ]
+  },
+  {
+    "ade_idx": 65,
+    "name": "coffee;table;cocktail;table",
+    "overlap_sample": [
+      "board",
+      "mesa",
+      "table",
+      "tabular array"
+    ]
+  },
+  {
+    "ade_idx": 66,
+    "name": "toilet;can;commode;crapper;pot;potty;stool;throne",
+    "overlap_sample": [
+      "ass",
+      "batch",
+      "bathroom",
+      "bay window",
+      "bottom"
+    ]
+  },
+  {
+    "ade_idx": 67,
+    "name": "flower",
+    "overlap_sample": [
+      "bloom",
+      "blossom",
+      "efflorescence",
+      "flower",
+      "flush"
+    ]
+  },
+  {
+    "ade_idx": 68,
+    "name": "book",
+    "overlap_sample": [
+      "account book",
+      "al qur'an",
+      "bible",
+      "book",
+      "book of account"
+    ]
+  },
+  {
+    "ade_idx": 69,
+    "name": "hill",
+    "overlap_sample": [
+      "alfred hawthorne",
+      "benny hill",
+      "hill",
+      "j. j. hill",
+      "james jerome hill"
+    ]
+  },
+  {
+    "ade_idx": 70,
+    "name": "bench",
+    "overlap_sample": [
+      "bench",
+      "judiciary",
+      "terrace",
+      "work bench",
+      "workbench"
+    ]
+  },
+  {
+    "ade_idx": 72,
+    "name": "stove;kitchen;stove;range;kitchen;range;cooking;stove",
+    "overlap_sample": [
+      "chain",
+      "chain of mountains",
+      "cooking stove",
+      "kitchen range",
+      "kitchen stove"
+    ]
+  },
+  {
+    "ade_idx": 73,
+    "name": "palm;palm;tree",
+    "overlap_sample": [
+      "sir herbert beerbohm tree",
+      "tree",
+      "tree diagram"
+    ]
+  },
+  {
+    "ade_idx": 75,
+    "name": "computer;computing;machine;computing;device;data;processor;electronic;computer;information;processing;system",
+    "overlap_sample": [
+      "auto",
+      "automobile",
+      "car",
+      "machine",
+      "motorcar"
+    ]
+  },
+  {
+    "ade_idx": 76,
+    "name": "swivel;chair",
+    "overlap_sample": [
+      "chair",
+      "chairman",
+      "chairperson",
+      "chairwoman",
+      "death chair"
+    ]
+  },
+  {
+    "ade_idx": 77,
+    "name": "boat",
+    "overlap_sample": [
+      "boat",
+      "gravy boat",
+      "gravy holder",
+      "sauceboat"
+    ]
+  },
+  {
+    "ade_idx": 78,
+    "name": "bar",
+    "overlap_sample": [
+      "bar",
+      "cake",
+      "measure"
+    ]
+  },
+  {
+    "ade_idx": 79,
+    "name": "arcade;machine",
+    "overlap_sample": [
+      "auto",
+      "automobile",
+      "car",
+      "machine",
+      "motorcar"
+    ]
+  },
+  {
+    "ade_idx": 81,
+    "name": "bus;autobus;coach;charabanc;double-decker;jitney;motorbus;motorcoach;omnibus;passenger;vehicle",
+    "overlap_sample": [
+      "autobus",
+      "bus",
+      "bus topology",
+      "busbar",
+      "carriage"
+    ]
+  },
+  {
+    "ade_idx": 82,
+    "name": "towel",
+    "overlap_sample": [
+      "towel"
+    ]
+  },
+  {
+    "ade_idx": 83,
+    "name": "light;light;source",
+    "overlap_sample": [
+      "brightness",
+      "brightness level",
+      "christ within",
+      "igniter",
+      "ignitor"
+    ]
+  },
+  {
+    "ade_idx": 84,
+    "name": "truck;motortruck",
+    "overlap_sample": [
+      "hand truck",
+      "motortruck",
+      "truck"
+    ]
+  },
+  {
+    "ade_idx": 89,
+    "name": "booth;cubicle;stall;kiosk",
+    "overlap_sample": [
+      "cell",
+      "cubicle",
+      "stand"
+    ]
+  },
+  {
+    "ade_idx": 90,
+    "name": "television;television;receiver;television;set;tv;tv;set;idiot;box;boob;tube;telly;goggle;box",
+    "overlap_sample": [
+      "boob",
+      "boob tube",
+      "booby",
+      "breast",
+      "dope"
+    ]
+  },
+  {
+    "ade_idx": 91,
+    "name": "airplane;aeroplane;plane",
+    "overlap_sample": [
+      "aeroplane",
+      "airplane",
+      "carpenter's plane",
+      "plane",
+      "planer"
+    ]
+  },
+  {
+    "ade_idx": 92,
+    "name": "dirt;track",
+    "overlap_sample": [
+      "crap",
+      "cut",
+      "dirt",
+      "filth",
+      "grease"
+    ]
+  },
+  {
+    "ade_idx": 93,
+    "name": "apparel;wearing;apparel;dress;clothes",
+    "overlap_sample": [
+      "apparel",
+      "clothes",
+      "dress",
+      "wearing apparel"
+    ]
+  },
+  {
+    "ade_idx": 94,
+    "name": "pole",
+    "overlap_sample": [
+      "celestial pole",
+      "magnetic pole",
+      "perch",
+      "pole",
+      "rod"
+    ]
+  },
+  {
+    "ade_idx": 95,
+    "name": "land;ground;soil",
+    "overlap_sample": [
+      "background",
+      "basis",
+      "dirt",
+      "dry land",
+      "earth"
+    ]
+  },
+  {
+    "ade_idx": 96,
+    "name": "bannister;banister;balustrade;balusters;handrail",
+    "overlap_sample": [
+      "balusters",
+      "balustrade",
+      "banister",
+      "bannister",
+      "handrail"
+    ]
+  },
+  {
+    "ade_idx": 98,
+    "name": "ottoman;pouf;pouffe;puff;hassock",
+    "overlap_sample": [
+      "blow",
+      "comfort",
+      "comforter",
+      "puff",
+      "queen"
+    ]
+  },
+  {
+    "ade_idx": 99,
+    "name": "bottle",
+    "overlap_sample": [
+      "bottle",
+      "bottleful",
+      "feeding bottle",
+      "nursing bottle"
+    ]
+  },
+  {
+    "ade_idx": 100,
+    "name": "buffet;counter;sideboard",
+    "overlap_sample": [
+      "buffet",
+      "comeback",
+      "counter",
+      "counterpunch",
+      "heel counter"
+    ]
+  },
+  {
+    "ade_idx": 101,
+    "name": "poster;posting;placard;notice;bill;card",
+    "overlap_sample": [
+      "bill of fare",
+      "board",
+      "card",
+      "carte",
+      "carte du jour"
+    ]
+  },
+  {
+    "ade_idx": 102,
+    "name": "stage",
+    "overlap_sample": [
+      "degree",
+      "leg",
+      "level",
+      "microscope stage",
+      "phase"
+    ]
+  },
+  {
+    "ade_idx": 103,
+    "name": "van",
+    "overlap_sample": [
+      "caravan"
+    ]
+  },
+  {
+    "ade_idx": 105,
+    "name": "fountain",
+    "overlap_sample": [
+      "fount",
+      "fountain",
+      "jet",
+      "natural spring",
+      "outflow"
+    ]
+  },
+  {
+    "ade_idx": 108,
+    "name": "washer;automatic;washer;washing;machine",
+    "overlap_sample": [
+      "auto",
+      "automatic washer",
+      "automobile",
+      "car",
+      "machine"
+    ]
+  },
+  {
+    "ade_idx": 110,
+    "name": "swimming;pool;swimming;bath;natatorium",
+    "overlap_sample": [
+      "bath",
+      "bathing tub",
+      "bathroom",
+      "bathtub",
+      "kitty"
+    ]
+  },
+  {
+    "ade_idx": 111,
+    "name": "stool",
+    "overlap_sample": [
+      "can",
+      "commode",
+      "crapper",
+      "pot",
+      "potty"
+    ]
+  },
+  {
+    "ade_idx": 112,
+    "name": "barrel;cask",
+    "overlap_sample": [
+      "barrel",
+      "barrelful",
+      "bbl",
+      "cask",
+      "drum"
+    ]
+  },
+  {
+    "ade_idx": 114,
+    "name": "waterfall;falls",
+    "overlap_sample": [
+      "drop"
+    ]
+  },
+  {
+    "ade_idx": 115,
+    "name": "tent;collapsible;shelter",
+    "overlap_sample": [
+      "collapsible shelter",
+      "tent"
+    ]
+  },
+  {
+    "ade_idx": 116,
+    "name": "bag",
+    "overlap_sample": [
+      "bag",
+      "base",
+      "grip",
+      "handbag",
+      "pocketbook"
+    ]
+  },
+  {
+    "ade_idx": 117,
+    "name": "minibike;motorbike",
+    "overlap_sample": [
+      "minibike",
+      "motorbike"
+    ]
+  },
+  {
+    "ade_idx": 118,
+    "name": "cradle",
+    "overlap_sample": [
+      "birthplace",
+      "cradle",
+      "place of origin",
+      "provenance",
+      "provenience"
+    ]
+  },
+  {
+    "ade_idx": 119,
+    "name": "oven",
+    "overlap_sample": [
+      "oven"
+    ]
+  },
+  {
+    "ade_idx": 120,
+    "name": "ball",
+    "overlap_sample": [
+      "ball",
+      "ballock",
+      "bollock",
+      "chunk",
+      "clod"
+    ]
+  },
+  {
+    "ade_idx": 121,
+    "name": "food;solid food",
+    "overlap_sample": [
+      "food",
+      "food for thought",
+      "intellectual nourishment",
+      "nutrient",
+      "solid food"
+    ]
+  },
+  {
+    "ade_idx": 122,
+    "name": "step;stair",
+    "overlap_sample": [
+      "measure",
+      "stair",
+      "step"
+    ]
+  },
+  {
+    "ade_idx": 123,
+    "name": "tank;storage;tank",
+    "overlap_sample": [
+      "armored combat vehicle",
+      "armoured combat vehicle",
+      "army tank",
+      "cooler",
+      "storage tank"
+    ]
+  },
+  {
+    "ade_idx": 124,
+    "name": "trade;name;brand;name;brand;marque",
+    "overlap_sample": [
+      "deal",
+      "figure",
+      "mark",
+      "stain"
+    ]
+  },
+  {
+    "ade_idx": 125,
+    "name": "microwave;microwave;oven",
+    "overlap_sample": [
+      "microwave",
+      "microwave oven",
+      "oven"
+    ]
+  },
+  {
+    "ade_idx": 126,
+    "name": "pot;flowerpot",
+    "overlap_sample": [
+      "batch",
+      "bay window",
+      "can",
+      "commode",
+      "corporation"
+    ]
+  },
+  {
+    "ade_idx": 127,
+    "name": "animal;animate;being;beast;brute;creature;fauna",
+    "overlap_sample": [
+      "tool"
+    ]
+  },
+  {
+    "ade_idx": 128,
+    "name": "bicycle;bike;wheel;cycle",
+    "overlap_sample": [
+      "bicycle",
+      "bike",
+      "cycle",
+      "motorcycle",
+      "wheel"
+    ]
+  },
+  {
+    "ade_idx": 130,
+    "name": "dishwasher;dish;washer;dishwashing;machine",
+    "overlap_sample": [
+      "auto",
+      "automatic washer",
+      "automobile",
+      "bag",
+      "car"
+    ]
+  },
+  {
+    "ade_idx": 131,
+    "name": "screen;silver;screen;projection;screen",
+    "overlap_sample": [
+      "blind",
+      "concealment",
+      "cover",
+      "covert",
+      "crt screen"
+    ]
+  },
+  {
+    "ade_idx": 132,
+    "name": "blanket;cover",
+    "overlap_sample": [
+      "blanket",
+      "concealment",
+      "cover",
+      "covert",
+      "mantle"
+    ]
+  },
+  {
+    "ade_idx": 134,
+    "name": "hood;exhaust;hood",
+    "overlap_sample": [
+      "bonnet",
+      "cap",
+      "cowl",
+      "cowling",
+      "hood"
+    ]
+  },
+  {
+    "ade_idx": 136,
+    "name": "vase",
+    "overlap_sample": [
+      "vase"
+    ]
+  },
+  {
+    "ade_idx": 137,
+    "name": "traffic;light;traffic;signal;stoplight",
+    "overlap_sample": [
+      "brightness",
+      "brightness level",
+      "christ within",
+      "dealings",
+      "igniter"
+    ]
+  },
+  {
+    "ade_idx": 138,
+    "name": "tray",
+    "overlap_sample": [
+      "tray"
+    ]
+  },
+  {
+    "ade_idx": 139,
+    "name": "ashcan;trash;can;garbage;can;wastebin;ash;bin;ash-bin;ashbin;dustbin;trash;barrel;trash;bin",
+    "overlap_sample": [
+      "ash bin",
+      "ashbin",
+      "ashcan",
+      "ass",
+      "barrel"
+    ]
+  },
+  {
+    "ade_idx": 141,
+    "name": "pier;wharf;wharfage;dock",
+    "overlap_sample": [
+      "bob",
+      "bobtail",
+      "dock",
+      "dockage",
+      "docking facility"
+    ]
+  },
+  {
+    "ade_idx": 142,
+    "name": "crt;screen",
+    "overlap_sample": [
+      "blind",
+      "concealment",
+      "cover",
+      "covert",
+      "crt screen"
+    ]
+  },
+  {
+    "ade_idx": 143,
+    "name": "plate",
+    "overlap_sample": [
+      "collection plate",
+      "crustal plate",
+      "dental plate",
+      "denture",
+      "home"
+    ]
+  },
+  {
+    "ade_idx": 144,
+    "name": "monitor;monitoring;device",
+    "overlap_sample": [
+      "admonisher",
+      "monitor",
+      "monitor lizard",
+      "monitoring device",
+      "proctor"
+    ]
+  },
+  {
+    "ade_idx": 145,
+    "name": "bulletin;board;notice;board",
+    "overlap_sample": [
+      "board",
+      "card",
+      "control board",
+      "control panel",
+      "dining table"
+    ]
+  },
+  {
+    "ade_idx": 147,
+    "name": "radiator",
+    "overlap_sample": [
+      "radiator"
+    ]
+  },
+  {
+    "ade_idx": 148,
+    "name": "glass;drinking glass",
+    "overlap_sample": [
+      "chalk",
+      "chicken feed",
+      "crank",
+      "deoxyephedrine",
+      "drinking glass"
+    ]
+  },
+  {
+    "ade_idx": 149,
+    "name": "clock",
+    "overlap_sample": [
+      "clock"
+    ]
+  }
+]
