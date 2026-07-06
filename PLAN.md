@@ -585,3 +585,121 @@ Open follow-ups not yet started:
 - ACCV 2026 supplementary policy: confirm against the current
   call-for-papers before submission (one-sentence answer expected
   in the author kit).
+
+/tmp/coco_split0_1shot_1k.log
+nohup python scripts/test_strict_gfss.py --config config/coco_split0_1shot_sam3.yaml --opts DATA.image_size 1024 OPENVGFSS.max_episodes 1000 OPENVGFSS.n_runs_override 1 OPENVGFSS.gfss_method sam3_pcs > /tmp/coco_split0_1shot_1k.log 2>&1 &
+
+python scripts/test_strict_gfss.py --config config/coco_split0_1shot_sam3.yaml --opts DATA.image_size 1024 OPENVGFSS.max_episodes -1 OPENVGFSS.n_runs_override 5 OPENVGFSS.gfss_method sam3_pcs 2>&1 | tee logs/eval_coco_split0_1shot.log
+
+
+● Here's the full split-0 1-shot command, following your rules (log under
+  openvgfss/logs/, never /tmp/; tmux for >10 h runs). It matches the documented
+  "paper floor" — full val × 1 run, the same scope you used for PASCAL before
+  the 5-run repeats:
+
+  # from /teamspace/studios/this_studio/VisualPromptGFSS/openvgfss
+
+  # 1) Start tmux session
+  tmux new -s coco_split0_1shot
+
+  # 2) Inside tmux, launch full val × 1 run, log to openvgfss/logs/
+  python scripts/test_strict_gfss.py \
+      --config config/coco_split0_1shot_sam3.yaml \
+      --opts \
+          DATA.image_size 1024 \
+          OPENVGFSS.max_episodes -1 \
+          OPENVGFSS.n_runs_override 1 \
+          OPENVGFSS.gfss_method sam3_pcs \
+      2>&1 | tee logs/eval_coco_split0_1shot.log
+
+  # 3) Detach with Ctrl-b d  (re-attach later: tmux attach -t coco_split0_1shot)
+
+  Settings already baked into the config (verified
+  config/coco_split0_1shot_sam3.yaml):
+  - sam_version: sam3, tier1_mode: sam3_pcs
+  - sam3_score_floor: 0.20, sam3_support_alpha: 0.5 (matches PASCAL paper
+  recipe)
+  - tier2_enabled: True, tier2_box_margin: 8
+  - 60 base / 20 novel / multi-way True (strict GFSS, single forward pass)
+
+  Compute estimate (per run_all_splits_coco.sh:9 comment, divided by 4 splits):
+  ~3 days = ~72 h wall time on L4 for one split full val × 1 run. After it lands
+   you can decide whether to add 5-run repeats for variance, or move to split-1
+  first.
+
+  Why this exact form (not the wrapper): run_all_splits_coco.sh writes to
+  /tmp/eval_coco_split{N}.log and iterates all 4 splits. Both conflict with what
+   you want — split-by-split, and never /tmp/ (your prior COCO log was lost that
+   way). The invocation above is exactly what the wrapper would emit for split-0
+   if you patched the log path.
+
+  Once split-0 finishes, append the result row to PLAN.md and we move to split-1
+   with the same template.
+
+✻ Worked for 51s
+
+❯ what does this do --tmux new -s coco_split0_1shot ?                           
+
+● tmux new -s coco_split0_1shot creates a new tmux session named
+  coco_split0_1shot.
+
+  What tmux is: a terminal multiplexer. It runs a shell inside a persistent
+  session that survives even if you close the SSH connection or your studio
+  disconnects. Without tmux, closing the terminal kills your Python process;
+  with tmux, the process keeps running.
+
+  Why we need it for this run:
+  - The COCO eval takes ~72 hours. You can't keep a terminal open that long.
+  - Lightning Studios can disconnect at any time. PLAN.md §7 explicitly says:
+  "Never trust nohup for runs >10 h. Use tmux."
+  - The earlier COCO run that wrote to /tmp/ was likely launched with nohup,
+  which is part of why the log was lost.
+
+  Breaking down the command:
+  - tmux — invoke tmux
+  - new — create a new session (shorthand for new-session)
+  - -s coco_split0_1shot — name the session coco_split0_1shot so you can find it
+   later
+
+  Lifecycle:
+  tmux new -s coco_split0_1shot     # creates and attaches
+  # ... run python command inside ...
+  Ctrl-b then d                      # detach (process keeps running)
+  tmux ls                            # list active sessions
+  tmux attach -t coco_split0_1shot   # reattach later to check progress
+  tmux kill-session -t coco_split0_1shot  # end the session
+
+  If you've never used tmux before, the only keystroke you really need is Ctrl-b
+   then d to detach. Everything else (scrolling, splitting panes) is optional
+  polish.
+
+✻ Cooked for 10s
+
+❯ Okay its running let me now read the paper thoroughly, I will need to redo    
+  the architecture draw it out well and add the qualitative images we did       
+  also.Cool let me get to it                                                    
+
+● Sounds good. While you're reading, a few pointers so you don't have to hunt:
+
+  Where things live for the figures pass:
+❯ Okay its running let me now read the paper thoroughly, I will need to redo    
+  the architecture draw it out well and add the qualitative images we did       
+  also.Cool let me get to it                                                    
+
+● Sounds good. While you're reading, a few pointers so you don't have to hunt:
+
+  Where things live for the figures pass:
+  - Architecture/pipeline figure source: paper/main.tex around the TikZ block — search for "Support set Query image" (appeared on PDF p6/p7). The PLAN.md notes it was
+  already resized to 0.7\columnwidth, so any rework will want to relax that.
+  - Qualitative scripts that already exist: scripts/make_qualitative_pascal.py and scripts/make_qualitative_ade_ow.py.
+  - Figure outputs land in: paper/figs/.
+
+  Two things worth flagging as you re-read:
+  1. The Related Work paragraph I added (§2, "Training-Free Few-Shot Methods") is the longest single block and is the natural ACCV trim target later. Fine for arXiv
+  as-is per your call.
+  2. The §4 ablations intro now has a cross-table consistency caveat about the 72.92 vs 76.55 single-run drift — worth verifying it reads well in context.
+
+  While COCO split-0 runs: the tmux session is coco_split0_1shot, log at logs/eval_coco_split0_1shot.log. Re-attach with tmux attach -t coco_split0_1shot, or just tail
+  -f logs/eval_coco_split0_1shot.log from anywhere. Don't Ctrl-c inside the tmux window unless you mean to kill it.
+
+  Ping me when you want to start the figure rework or have questions on any section.
